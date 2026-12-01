@@ -1,0 +1,32 @@
+#include <zephyr/dt-bindings/pwm/pwm.h>
+#include <zephyr/dt-bindings/pinctrl/rpi-pico-rp2040-pinctrl.h>
+
+/ {
+    pwm_test {
+        compatible = "pwm-leds";
+
+        pwm_test_node: pwm_test_0 {
+            pwms = <&pwm 2 PWM_KHZ(1) PWM_POLARITY_NORMAL>;
+        };
+    };
+
+    aliases {
+        pwm2 = &pwm_test_node;
+    };
+};
+
+&pinctrl {
+    pwm_gpio2_default: pwm_gpio2_default {
+        group1 {
+            pinmux = <PWM_1A_P2>;
+        };
+    };
+};
+
+&pwm {
+    status = "okay";
+    pinctrl-0 = <&pwm_gpio2_default>;
+    pinctrl-names = "default";
+    divider-int-0 = <255>;
+    divider-int-1 = <255>;
+};
