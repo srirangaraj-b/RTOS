@@ -1,0 +1,32 @@
+/{
+    gpio_outputs{
+        compatible="gpio-leds";
+
+        led1: led_1{
+            gpios = <&gpio0 2 GPIO_ACTIVE_HIGH>;
+        };
+
+        led2: led_2{
+            gpios = <&gpio0 3 GPIO_ACTIVE_HIGH>;
+        };
+    };
+
+    gpio_inputs{
+        compatible = "gpio-keys";
+        
+        but1: but_1{
+            gpios = <&gpio0 4 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
+        };
+        
+        but2: but_2{
+            gpios = <&gpio0 5 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
+        };
+    };
+
+    aliases{
+        myled1 = &led1;
+        myled2 = &led2;
+        mybut1 = &but1;
+        mybut2 = &but2;
+    };
+};

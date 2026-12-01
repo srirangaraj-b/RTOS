@@ -1,0 +1,27 @@
+/{
+    device_leds{
+        compatible = "gpio-leds";
+
+        my_led1: pin2{
+            gpios = <&gpio0 2 GPIO_ACTIVE_HIGH>;
+        };
+
+        my_led2: pin3{
+            gpios = <&gpio0 3 GPIO_ACTIVE_HIGH>;
+        };
+    };
+
+    buzzer{
+        compatible = "gpio-leds";
+
+        buzzer_pin: pin6{
+            gpios = <&gpio0 7 GPIO_ACTIVE_HIGH>;
+        };
+    };
+
+    aliases{
+        buzzer = &buzzer_pin;
+        led1 = &my_led1;
+        led2 = &my_led2;
+    };
+};

@@ -14,6 +14,9 @@ compile_commands.json
 CMakeUserPresets.json
 _deps/
 
+*.rar
+*.zip
+
 # =========================
 # Zephyr RTOS
 # =========================
