@@ -1,0 +1,18 @@
+&pinctrl {
+    uart0_custom: uart0_custom {
+        group1 {
+            pinmux = <UART0_TX_P16>;
+        };
+        group2 {
+            pinmux = <UART0_RX_P17>;
+            input-enable;
+        };
+    };
+};
+
+&uart0 {
+    status = "okay";
+    current-speed = <115200>;
+    pinctrl-0 = <&uart0_custom>;
+    pinctrl-names = "default";
+};
