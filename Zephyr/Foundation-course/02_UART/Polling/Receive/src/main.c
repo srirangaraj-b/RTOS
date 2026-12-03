@@ -24,7 +24,7 @@ int main(void)
 
                 index = 0;
             }
-            else if (index < sizeof(buffer) - 1) {
+            else{
                 buffer[index++] = ch;
             }
         }
