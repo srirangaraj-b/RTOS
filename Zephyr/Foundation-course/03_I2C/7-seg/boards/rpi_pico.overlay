@@ -1,0 +1,27 @@
+#include <zephyr/dt-bindings/i2c/i2c.h>
+
+&pinctrl {
+	i2c0_default: i2c0_default {
+		group1 {
+			pinmux = <I2C0_SDA_P20>, <I2C0_SCL_P21>;
+			input-enable;
+			input-schmitt-enable;
+		};
+	};
+};
+
+&i2c0 {
+	status = "okay";
+	pinctrl-0 = <&i2c0_default>;
+	pinctrl-names = "default";
+
+	pcf_20: pcf8574@20 {
+		compatible = "i2c-device";
+		reg = <0x20>;
+	};
+
+	pcf_21: pcf8574@21 {
+		compatible = "i2c-device";
+		reg = <0x21>;
+	};
+};

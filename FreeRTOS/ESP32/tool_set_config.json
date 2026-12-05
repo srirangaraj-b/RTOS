@@ -1,0 +1,21 @@
+[
+  {
+    "id": 0,
+    "idfLocation": "E:/Expressif/IDF/",
+    "idfVersion": "5.5.6",
+    "active": true,
+    "systemGitExecutablePath": "E:/Expressif/Espressif/tools/idf-git/2.44.0/cmd/git.exe",
+    "systemPythonExecutablePath": "E:/Expressif/Espressif/python_env/idf5.5_py3.11_env/Scripts/python.exe",
+    "envVars": {
+      "PATH": "E:\\Expressif\\Espressif\\tools\\xtensa-esp-elf-gdb\\17.1_20260402\\xtensa-esp-elf-gdb\\bin;E:\\Expressif\\Espressif\\tools\\riscv32-esp-elf-gdb\\17.1_20260402\\riscv32-esp-elf-gdb\\bin;E:\\Expressif\\Espressif\\tools\\xtensa-esp-elf\\esp-14.2.0_20260121\\xtensa-esp-elf\\bin;E:\\Expressif\\Espressif\\tools\\esp-clang\\esp-19.1.2_20250312\\esp-clang\\bin;E:\\Expressif\\Espressif\\tools\\riscv32-esp-elf\\esp-14.2.0_20260121\\riscv32-esp-elf\\bin;E:\\Expressif\\Espressif\\tools\\esp32ulp-elf\\2.38_20240113\\esp32ulp-elf\\bin;E:\\Expressif\\Espressif\\tools\\cmake\\3.30.2\\bin;E:\\Expressif\\Espressif\\tools\\openocd-esp32\\v0.12.0-esp32-20260831\\openocd-esp32\\bin;E:\\Expressif\\Espressif\\tools\\ninja\\1.12.1\\;E:\\Expressif\\Espressif\\tools\\idf-exe\\1.0.3\\;E:\\Expressif\\Espressif\\tools\\ccache\\4.12.1\\ccache-4.12.1-windows-x86_64;E:\\Expressif\\Espressif\\tools\\dfu-util\\0.11\\dfu-util-0.11-win64;E:\\Expressif\\Espressif\\python_env\\idf5.5_py3.11_env\\Scripts;E:\\Expressif\\IDF\\tools;%PATH%",
+      "IDF_COMPONENT_MANAGER": "1",
+      "OPENOCD_SCRIPTS": "E:\\Expressif\\Espressif\\tools\\openocd-esp32\\v0.12.0-esp32-20260831\\openocd-esp32\\share\\openocd\\scripts",
+      "IDF_DEACTIVATE_FILE_PATH": "C:\\Users\\NGLPC~1\\AppData\\Local\\Temp\\tmpbntbwgq7idf_11968",
+      "IDF_MAINTAINER": "1",
+      "IDF_CCACHE_ENABLE": "1",
+      "IDF_PYTHON_ENV_PATH": "E:\\Expressif\\Espressif\\python_env\\idf5.5_py3.11_env",
+      "ESP_IDF_VERSION": "5.5.6",
+      "ESP_ROM_ELF_DIR": "E:\\Expressif\\Espressif\\tools\\esp-rom-elfs\\20260528\\"
+    }
+  }
+]
