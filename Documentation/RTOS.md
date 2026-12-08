@@ -1440,3 +1440,241 @@ A typical Zephyr ADC application follows this sequence:
 
 ---
 
+## Thread Scheduling and Thread Priority
+
+Thread Scheduling: It is the process by which an RTOS decides which thread should execute on the CPU at a particular moment.
+
+Imagine you have 3 threads:
+* Thread A: LED Blinks once every 2 second
+* Thread B: Read ADC count
+* Thread C: Read UART Data
+
+Your MCU have only one CPU core
+
+types of scheduling:
+* Preemptive Scheduling
+* Co-operative Scheduling
+
+ **Preemptive Priority Scheduling**
+
+What is Preemptive Priority Scheduling?
+
+Preemptive Priority Scheduling is an RTOS scheduling mechanism in which a higher-priority thread can interrupt (preempt) a currently running lower-priority thread.
+
+The higher-priority thread gets CPU time immediately when it becomes READY, and the interrupted thread resumes later from where it stopped.
+
+Example
+
+Consider two threads:
+
+| Thread   | Priority | Initial State |
+| -------- | -------- | ------------- |
+| Thread A | 5        | RUNNING       |
+| Thread B | 2        | NOT READY     |
+
+**Note:** In Zephyr RTOS, a smaller numerical priority value represents a higher priority.
+
+Therefore, Thread B (priority 2) has a higher priority than Thread A (priority 5).
+
+Execution Flow
+
+1. Thread A starts executing because Thread B is not ready.
+    
+2. While Thread A is executing, Thread B becomes READY.
+    
+3. The scheduler detects that Thread B has a higher priority.
+    
+4. Thread A is preempted (interrupted).
+    
+5. Thread A's execution context is saved.
+    
+6. Thread B starts executing.
+    
+7. Thread B finishes execution or enters a non-runnable state (such as BLOCKED).
+    
+8. The scheduler selects Thread A again.
+    
+9. Thread A resumes execution from exactly where it was interrupted.
+    
+Execution Timeline
+
+```
+CPU TIME ---------------------------------------->
+
+Thread A:  [ RUNNING ] [ PREEMPTED ] [ RUNNING  ]
+Thread B:  [ NOT READY ] [ RUNNING ] [ FINISHED ]
+
+                            ^
+                  Thread B becomes READY
+```
+
+What Happens During a Context Switch?
+
+When Thread B preempts Thread A, the RTOS performs a **Context Switch**.
+
+The RTOS saves the execution context of Thread A, including:
+
+- CPU registers
+    
+- Program Counter (PC)
+    
+- Stack Pointer (SP)
+    
+- Other required CPU state
+    
+
+When Thread A gets CPU time again, its saved context is restored.
+
+**Important:** Thread A does not restart from the beginning. It continues from where it was interrupted.
+
+ What If Thread B Has Lower Priority?
+
+Suppose:
+
+|Thread|Priority|State|
+|---|---|---|
+|Thread A|2|RUNNING|
+|Thread B|5|READY|
+
+In this situation:
+
+- Thread A continues executing.
+    
+- Thread B waits in the READY state.
+    
+- Thread B gets CPU time only when Thread A blocks, yields, or otherwise stops being runnable, assuming no other higher-priority thread is ready.
+    
+
+Key Takeaways
+
+- A higher-priority READY thread can preempt a lower-priority RUNNING thread.
+    
+- A preempted thread does not lose its execution progress.
+    
+- The RTOS saves and restores thread context.
+    
+- A preempted thread resumes from where it was interrupted.
+    
+- A lower-priority thread cannot preempt a higher-priority running thread.
+    
+
+> **Remember:** In preemptive priority scheduling, the highest-priority READY thread gets the CPU.
+
+
+
+**Co-Operative Scheduling**: Unlike the Preemptive Scheduling the co-operative scheduling yields and give the chance for the other thread to execute
+
+it yields by `k_yield()` function:
+
+Here to have higher priority and lower priority, unlike the preemptive method, it doesn't interrupt the current running function 
+
+|Thread|Priority|Priority level|
+|---|---|---|
+|Thread A|-3|Higher|
+|Thread B|-2|Lower|
+|Thread C|-1|Lowest|
+
+**Remember:** Smaller numerical values mean higher priority.
+
+we can use both the Co-operative and Preemptive method in the same application.
+
+## Semaphores:
+
+Semaphore is a synchronization mechanism used in an RTOS to control access to shared resources and coordinate the execution of multiple threads or tasks.
+
+suppose there are two threads one is for getting the data from a sensor and other is for process the data, instead of continously waiting or checking or process the same data multiple time the processing thread wait of the semaphore, when the sensing thread finish reading it give the semaphore and thread2 wake up and process
+
+in Zephyr its give and take, when the reading give and writing(processing) take
+
+`k_sem_give()` and `k_sem_take()` are used
+
+`k_sem_give` acquires the semaphore token
+`k_sem_take` releases the semophore token
+
+if no token available then the thread block and wait
+
+there are two types of semaphores, 
+	a) Binary Semaphore: it can only hold 2 states 0 and 1, (available and un available)
+	b) Counting Semaphores: It can hold multiple value
+
+Semaphore API:
+`k_sem_init()` - Initialize Semaphore
+`K_SEM_DEFINE()` -  Define and Initialize statically
+`k_sem_take()` - Acquire a token
+`k_sem_give` - give a token
+`k_sem_count_get` - Get current count
+
+
+initializing using the dynamic semaphore creation `k_sem_init()`;
+
+`k_sem_init(semaphore, initial_count, limit);`
+
+it is called in the run time of the program hence we need to create the semaphore by
+
+`struct k_sem mysem;`
+
+then we can initiate by
+
+```C
+#include <zephyr/kernel.h>
+#include <zephyr/drivers/gpio.h>
+
+struct k_sem mysem;
+
+int main(void)
+{
+	k_sem_init(&mysem, 0, 1); //creating a binary semaphore
+	while(true)
+	{
+	
+		//infinite loop
+		k_msleep(1000);
+	}
+}
+```
+
+this is for creation of the semaphores, 
+
+
+the above is the dynamic Semaphore, that is created at the run time of the main or super fucntion
+
+```C
+#include <zephyr/kernel.h>
+
+K_SEM_DEFINE(my_sem, 0, 1);
+
+int main(void)
+{
+	while(true)
+	{
+		k_msleep(500);
+	}
+	return 0;
+}
+```
+
+here the semaphore is created statically, thus created outside the super loop (function)
+
+here we don't need to declare the semaphore seperately.
+
+## MUTEX: 
+
+It means Mutual Exclusion, is one of the most important RTOS concept. If you understand semaphores, mutexes will be much easier to understand.
+
+the main purpose of the mutex is to protect shared resource when thread try to access them
+
+defining a mutex statically 
+
+`K_MUTEX_DEFINE(mutex_name)` - creates a mutex
+
+APIs
+**`k_mutex_lock(mutex_name, timeout)`**
+
+Timeouts: 
+`K_FOREVER` - WAIT INDEFINITELY UNTILE IT GETS THE KEY OR THE MUTEX IS FREE
+`K_NO_WAIT` - DONT WAIT RETURN IMMEDIATELY
+`K_MSEC()` - WAIT UPTO SPECIFIED MILLIE SECONDS
+
+
+
+`k_mutex_unlock(mutex_name)`: unlocks the mutex so let the other thread handle it

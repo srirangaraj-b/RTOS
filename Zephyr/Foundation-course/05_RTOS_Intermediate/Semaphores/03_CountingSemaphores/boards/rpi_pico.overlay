@@ -1,0 +1,60 @@
+#include <zephyr/dt-bindings/gpio/gpio.h>
+#include <zephyr/dt-bindings/i2c/i2c.h>
+
+/{
+    button{
+        compatible = "gpio-keys";
+        my_button1: button_1{
+            gpios = <&gpio0 4 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN )>;
+        };
+
+        my_button2: button_2{
+            gpios = <&gpio0 5 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN )>;
+        };
+    };
+
+    led{
+        compatible = "gpio-leds";
+        my_led1: led_1{
+            gpios = <&gpio0 2 GPIO_ACTIVE_LOW>;
+        };
+        my_led2: led_2{
+            gpios = <&gpio0 3 GPIO_ACTIVE_LOW>;
+        };
+    };
+
+    aliases{
+        my-button1 = &my_button1;
+        my-led1 = &my_led1;
+        my-button2 = &my_button2;
+        my-led2 = &my_led2;
+    };
+
+};
+
+
+&pinctrl {
+	i2c0_default: i2c0_default {
+		group1 {
+			pinmux = <I2C0_SDA_P20>, <I2C0_SCL_P21>;
+			input-enable;
+			input-schmitt-enable;
+		};
+	};
+};
+
+&i2c0 {
+	status = "okay";
+	pinctrl-0 = <&i2c0_default>;
+	pinctrl-names = "default";
+
+	pcf_20: pcf8574@20 {
+		compatible = "i2c-device";
+		reg = <0x20>;
+	};
+
+	pcf_21: pcf8574@21 {
+		compatible = "i2c-device";
+		reg = <0x21>;
+	};
+};

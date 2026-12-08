@@ -19,7 +19,7 @@ in a project it need to be in a structure
 lets us consider writing a driver for pcf8574
 
 ```file
-{PROJECT}/dts/bindings/gpio/custom,pcf8574.yaml
+{PROJECT}/modules/{name}/dts/bindings/gpio/custom,pcf8574.yaml
 ```
 
 ```yaml
