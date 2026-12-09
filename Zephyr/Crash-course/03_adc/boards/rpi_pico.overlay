@@ -9,7 +9,7 @@
     };
 };
 
-&adc{
+&adc{     
     #size-cells = <0>;
     #address-cells = <1>;
     status = "okay";

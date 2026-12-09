@@ -1678,3 +1678,61 @@ Timeouts:
 
 
 `k_mutex_unlock(mutex_name)`: unlocks the mutex so let the other thread handle it
+
+## QUEUE:
+
+A queue is a data storage mechanism that allows one thread to send data and another thread to receive it.
+
+its basically a mode of communication between threads, its mainly used for the thread to communicate between one another.
+
+let us assume that, there are two threads, 
+	Thread - A: Read an ADC value
+	Thread - B: Process the ADC value
+
+without the Queue, we declare a global variable, but it cause some problems
+* Thread A may overwrite the value before Thread B process it since both are independent to each other.
+* Thread B may read the variable while Thread A is updating it
+* You cannot easily store multiple readings. 
+* You need additional synchronization if access is shared.
+
+Solution: RTOS manages the data transfer and synchronization.
+
+A Queue can store
+* Integers
+* Float
+* char
+* String
+* Structure
+* Pointer
+
+When the queue is full
+* Return immediately with error
+* Wait until space become available
+* Wait until the specified amount  of time, then an error if no space become available
+
+When the queue is empty
+* Return immediately if there is no data
+* Wait until data arrives
+* Wait for specified time, then return if no data arrives 
+
+Zephyr APIs:
+
+|Zephyr API|Purpose|
+|---|---|
+|`K_MSGQ_DEFINE()`|Statically define a message queue|
+|`k_msgq_init()`|Initialize a message queue|
+|`k_msgq_put()`|Send data|
+|`k_msgq_get()`|Receive data|
+|`k_msgq_peek()`|Read without removing|
+|`k_msgq_purge()`|Remove all queued messages|
+|`k_msgq_num_used_get()`|Get number of queued messages|
+|`k_msgq_num_free_get()`|Get free slots|
+|`k_msgq_cleanup()`|Release dynamically allocated queue resources|
+
+Static initialization: `K_MSGQ_DEFINE(name, msg_size, max_msgs, alignment);`
+
+The following creates the 
+* Queue Name
+* Item_size
+* Capacity
+* Alignment
