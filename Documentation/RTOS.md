@@ -1,4 +1,4 @@
-# Real-Time Operating Systems (RTOS)
+	# Real-Time Operating Systems (RTOS)
 
 # 1. Operating Systems
 
@@ -337,12 +337,12 @@ CONFIG_PRINTK=y
 
 Here:
 
-|Configuration|Purpose|
-|---|---|
-|`CONFIG_GPIO=y`|Enables GPIO driver support|
-|`CONFIG_ADC=y`|Enables ADC driver support|
-|`CONFIG_SERIAL=y`|Enables serial support|
-|`CONFIG_PRINTK=y`|Enables kernel printing functionality|
+| Configuration     | Purpose                               |
+| ----------------- | ------------------------------------- |
+| `CONFIG_GPIO=y`   | Enables GPIO driver support           |
+| `CONFIG_ADC=y`    | Enables ADC driver support            |
+| `CONFIG_SERIAL=y` | Enables serial support                |
+| `CONFIG_PRINTK=y` | Enables kernel printing functionality |
 
 The exact configuration requirements depend on the application and board.
 
@@ -1735,4 +1735,4 @@ The following creates the
 * Queue Name
 * Item_size
 * Capacity
-* Alignment
+* Alignment   

@@ -1,56 +1,71 @@
-/{
-    myadc: zephyr,user{
+    #include <zephyr/dt-bindings/adc/adc.h>
+    #include <zephyr/dt-bindings/gpio/gpio.h>
+    #include <zephyr/dt-bindings/pwm/pwm.h>
+
+    /{
+        myadc: zephyr,user{
             io-channels = <&adc 1>, <&adc 2>;
-            io-channel-names = "a1","a2";
+            io-channel-names = "temp", "pot";
         };
-    
 
-    led-outputs{
-        compatible = "gpio-leds";
-        led1: led1{
-            gpios = <&gpio0 2 GPIO_ACTIVE_HIGH>;
+        outputs{
+            compatible = "gpio-leds";
+            led1: led-1{
+                gpios = <&gpio0 2 GPIO_ACTIVE_HIGH>;
+            };
         };
-        led2: led2{
-            gpios = <&gpio0 3 GPIO_ACTIVE_HIGH>;
+
+        inputs{
+            compatible = "gpio-keys";
+            key1: key-1{
+                gpios = <&gpio0 4 GPIO_ACTIVE_HIGH>;
+            };
+
+            key2: key-2{
+                gpios = <&gpio0 5 GPIO_ACTIVE_HIGH>;
+            };
+        };
+
+        pwm-led{
+            compatible = "pwm-leds";
+            pwm1: led2{
+                pwms = <&pwm 2 PWM_USEC(100) PWM_POLARITY_NORMAL>;
+            };
         };
     };
 
-    button-inputs{
-        compatible = "gpio-keys";
-        button1: button1{
-            gpios = <&gpio0 4 GPIO_ACTIVE_HIGH>;
-        };
-        button2: button2{
-            gpios = <&gpio0 5 GPIO_ACTIVE_HIGH>;
+    &pinctrl{
+        pwm_default: pwm_def{
+            pinmux = <PWM_1A_P2>;
         };
     };
 
-    aliases{
-        myadc = &myadc;
-        myled1 = &led1;
-        myled2 = &led2;
-        mybutton1 = &button1;
-        mybutton2 = &button2;
+    &pwms{
+        pinctrl-0 = <&pwm_default>;
+        pinctrl-names = "default";
+        status = "okay";
+        divider-int-0 = <255>;
+        divider-int-1 = <255>;
     };
-};
 
-&adc{
-    #size-cells = <0>;
-    #address-cells = <1>;
-    status = "okay";
+    &adc{
+        #size-cells = <0>;
+        #address-cells = <1>;
+        status = "okay";
 
-    channel@1{
-        reg = <1>;
-        zephyr,gain = "ADC_GAIN_1";
-        zephyr,reference = "ADC_REF_INTERNAL";
-        zephyr,acquisition-time = <ADC_ACQ_TIME_DEFAULT>;
-        zephyr,resolution = <12>;
-    };
-    channel@2{
-        reg = <2>;
-        zephyr,gain = "ADC_GAIN_1";
-        zephyr,reference = "ADC_REF_INTERNAL";
-        zephyr,acquisition-time = <ADC_ACQ_TIME_DEFAULT>;
-        zephyr,resolution = <12>;
-    };
-};
+        channel@1{
+            reg = <1>;
+            zephyr,gain = "ADC_GAIN_1"; 
+            zephyr,acquisition-time = <ADC_ACQ_TIME_DEFAULT>;
+            zephyr,reference = "ADC_REF_INTERNAL";
+            zephyr,resolution = <12>;
+        };
+
+        channel@2{
+            reg = <2>;
+            zephyr,gain = "ADC_GAIN_1";
+            zephyr,acquisition-time = <ADC_ACQ_TIME_DEFAULT>;
+            zephyr,reference = "ADC_REF_INTERNAL";
+            zephyr,resolution = <12>;
+        };
+    }
