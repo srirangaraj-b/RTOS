@@ -112,8 +112,7 @@ void uart_ctrl(void *p1, void *p2, void *p3)
     while(true)
     {
         k_msgq_get(&myadc, &value, K_FOREVER);
-                    snprintf(message, sizeof(message),
-                     "ADC Value: %u\r\n", value);
+        snprintf(message, sizeof(message), "ADC Value: %u\r\n", value);
         send(message);
         k_msleep(50);
     }
