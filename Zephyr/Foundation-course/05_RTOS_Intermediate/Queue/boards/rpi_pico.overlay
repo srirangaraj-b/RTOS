@@ -1,71 +1,111 @@
-    #include <zephyr/dt-bindings/adc/adc.h>
-    #include <zephyr/dt-bindings/gpio/gpio.h>
-    #include <zephyr/dt-bindings/pwm/pwm.h>
+#include <zephyr/dt-bindings/adc/adc.h>
+#include <zephyr/dt-bindings/pwm/pwm.h>
+#include <zephyr/dt-bindings/gpio/gpio.h>
+#include <zephyr/dt-bindings/i2c/i2c.h>
+#include <zephyr/dt-bindings/pinctrl/rpi-pico-rp2040-pinctrl.h>
 
-    /{
-        myadc: zephyr,user{
-            io-channels = <&adc 1>, <&adc 2>;
-            io-channel-names = "temp", "pot";
+/{
+    myadcs: zephyr,user{
+        io-channels = <&adc 1>, <&adc 2>;
+        io-channel-names = "temp", "pot";
+    };
+
+    inputs{
+        compatible = "gpio-keys";
+        mybutton1: myb1{
+            gpios = <&gpio0 4 GPIO_ACTIVE_HIGH>;
         };
 
-        outputs{
-            compatible = "gpio-leds";
-            led1: led-1{
-                gpios = <&gpio0 2 GPIO_ACTIVE_HIGH>;
-            };
-        };
-
-        inputs{
-            compatible = "gpio-keys";
-            key1: key-1{
-                gpios = <&gpio0 4 GPIO_ACTIVE_HIGH>;
-            };
-
-            key2: key-2{
-                gpios = <&gpio0 5 GPIO_ACTIVE_HIGH>;
-            };
-        };
-
-        pwm-led{
-            compatible = "pwm-leds";
-            pwm1: led2{
-                pwms = <&pwm 2 PWM_USEC(100) PWM_POLARITY_NORMAL>;
-            };
+        mybutton2: myb2{
+            gpios = <&gpio0 5 GPIO_ACTIVE_HIGH>;
         };
     };
 
-    &pinctrl{
-        pwm_default: pwm_def{
+    pwm_leds_outputs{
+        compatible = "pwm-leds";
+        pwm_led2: pwml2{
+            pwms = <&pwm 2 PWM_USEC(100) PWM_POLARITY_NORMAL>;
+        };
+    };
+};
+
+&adc{
+    #size-cells = <0>;
+    #address-cells = <1>;
+    status = "okay";
+
+    channel@1{
+        reg = <1>;
+        zephyr,gain = "ADC_GAIN_1";
+        zephyr,resolution = <12>;
+        zephyr,reference = "ADC_REF_INTERNAL";
+        zephyr,acquisition-time = <ADC_ACQ_TIME_DEFAULT>;
+    };
+
+    channel@2{
+        reg = <2>;
+        zephyr,gain = "ADC_GAIN_1";
+        zephyr,resolution = <12>;
+        zephyr,reference = "ADC_REF_INTERNAL";
+        zephyr,acquisition-time = <ADC_ACQ_TIME_DEFAULT>;
+    };
+};
+
+&pinctrl{
+    uart_default: uart_def{
+        group1{
+            pinmux = <UART0_TX_P16>;
+            
+        };
+        group2{
+            pinmux = <UART0_RX_P17>;
+            input-enable;
+        };
+    };
+
+    i2c_default: i2c_def{
+        group1{
+            pinmux = <I2C0_SDA_P20>, <I2C0_SCL_P21>;
+            input-enable;
+            input-schmitt-enable;
+        };
+    };
+
+    pwm_default: pwm_def{
+        group1{
             pinmux = <PWM_1A_P2>;
+            
         };
     };
+};
 
-    &pwms{
-        pinctrl-0 = <&pwm_default>;
-        pinctrl-names = "default";
-        status = "okay";
-        divider-int-0 = <255>;
-        divider-int-1 = <255>;
+&uart0{
+    pinctrl-0 = <&uart_default>;
+    pinctrl-names = "default";
+    status = "okay";
+    current-speed = <115200>;
+};
+
+&i2c0{
+    pinctrl-0 = <&i2c_default>;
+    pinctrl-names = "default";
+    status = "okay";
+
+    pcf_20: pcf8574@20{
+        compatible = "i2c-device";
+        reg = <0x20>;
     };
 
-    &adc{
-        #size-cells = <0>;
-        #address-cells = <1>;
-        status = "okay";
+    pcf_21: pcf8574@21{
+        compatible = "i2c-device";
+        reg = <0x21>;
+    };
+};
 
-        channel@1{
-            reg = <1>;
-            zephyr,gain = "ADC_GAIN_1"; 
-            zephyr,acquisition-time = <ADC_ACQ_TIME_DEFAULT>;
-            zephyr,reference = "ADC_REF_INTERNAL";
-            zephyr,resolution = <12>;
-        };
-
-        channel@2{
-            reg = <2>;
-            zephyr,gain = "ADC_GAIN_1";
-            zephyr,acquisition-time = <ADC_ACQ_TIME_DEFAULT>;
-            zephyr,reference = "ADC_REF_INTERNAL";
-            zephyr,resolution = <12>;
-        };
-    }
+&pwm{
+    pinctrl-0 = <&pwm_default>;
+    pinctrl-names = "default";
+    status = "okay";
+    divider-int-0 = <255>;
+    divider-int-1 = <255>;
+};
