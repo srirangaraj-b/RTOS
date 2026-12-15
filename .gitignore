@@ -4,6 +4,7 @@
 CMakeLists.txt.user
 CMakeCache.txt
 CMakeFiles/
+Leaning/
 CMakeScripts/
 Testing/
 Makefile

@@ -1,0 +1,12 @@
+# Save as dts/bindings/nxp-mfrc522.yaml in the application folder
+description: NXP MFRC522 13.56 MHz RFID reader (SPI)
+
+compatible: "nxp,mfrc522"
+
+include: spi-device.yaml
+
+properties:
+  reset-gpios:
+    type: phandle-array
+    required: true
+    description: Connected to the module's RST (NRSTPD) pin, active low

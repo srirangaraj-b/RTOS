@@ -7,7 +7,7 @@
 
 static const struct gpio_dt_spec led1 = GPIO_DT_SPEC_GET(LED1, gpios);
 static const struct gpio_dt_spec led2 = GPIO_DT_SPEC_GET(LED2, gpios);
-
+    
 K_MUTEX_DEFINE(led_mutex); //defining mutex
 
 void led_on(void *p1, void *p2, void *p3)
@@ -15,6 +15,7 @@ void led_on(void *p1, void *p2, void *p3)
     while(true)
     {
         k_mutex_lock(&led_mutex, K_FOREVER);
+        
         gpio_pin_set_dt(&led1, 1);
         gpio_pin_set_dt(&led2, 1);
         printk("LED ON Inside Mutex \n");

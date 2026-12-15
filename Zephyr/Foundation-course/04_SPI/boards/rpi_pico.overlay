@@ -1,0 +1,35 @@
+#include <zephyr/dt-bindings/pinctrl/rpi-pico-rp2040-pinctrl.h>
+#include <zephyr/dt-bindings/gpio/gpio.h>
+
+&pinctrl {
+	spi0_def: spi0_def {
+		group1 {
+			pinmux = <SPI0_TX_P19>;
+		};
+
+		group2 {
+			pinmux = <SPI0_RX_P16>;
+			input-enable;
+		};
+
+		group3 {
+			pinmux = <SPI0_SCK_P18>;
+		};
+	};
+};
+
+&spi0 {
+	status = "okay";
+	pinctrl-0 = <&spi0_def>;
+	pinctrl-names = "default";
+
+	cs-gpios = <&gpio0 17 GPIO_ACTIVE_LOW>;
+
+	mysensor: mfrc522@0 {
+		reg = <0>;
+		compatible = "nxp,mfrc522";
+		spi-max-frequency = <1000000>;
+		/* RST pin of the module -> GP20 (active low) */
+		reset-gpios = <&gpio0 20 GPIO_ACTIVE_LOW>;
+	};
+};
